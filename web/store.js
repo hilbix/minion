@@ -80,7 +80,7 @@ class Main
       for (let r=w.t.FIRST; r; r=r.NEXT)
         {
           if (!r.FIRST.FIRST.$checked) continue;
-          const k = r.FIRST.NEXT.FIRST.NEXT.$text;
+          const k = r.FIRST.NEXT.FIRST.NEXT.$data.k;
           CONSOLE('del', k);
           w.s.removeItem(k);
           w.dirt = 1;
@@ -104,10 +104,10 @@ class Main
       for (let i=0; i<w.s.length; i++)
         {
           const k = w.s.key(i);
-	  const v = w.s.getItem(k);
+          const v = w.s.getItem(k);
           const tr = t.TR.onb('click', _ => this.edit(w,k,v));
           tr.TD.addclass('pre').CHECKBOX.$$.text(i);
-          tooLongCopyTD(tr, k);
+          tooLongCopyTD(tr, k).then(_ => _.data('k',k));
           tooLongCopyTD(tr, v);
         }
 
